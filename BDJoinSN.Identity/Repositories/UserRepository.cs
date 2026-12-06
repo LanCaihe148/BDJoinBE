@@ -32,15 +32,15 @@ namespace BDJoinSN.Identity.Repositories
 
         public async Task<UserDto?> GetByUsernameAsync(string username)
         {
-            
+
             var user = await _userManager.FindByNameAsync(username);
             if (user == null)
                 return null;
 
-            
+
             var profile = await _profileRepository.GetByUserIdAsync(user.Id);
 
-            
+
             return new UserDto
             {
                 Id = user.Id,
@@ -55,7 +55,8 @@ namespace BDJoinSN.Identity.Repositories
 
         public async Task<bool> UpdateAppUser(UpdateUserProfileCommand request)
         {
-            if(string.IsNullOrEmpty(request.UserId)){
+            if (string.IsNullOrEmpty(request.UserId))
+            {
                 throw new NullOrEmptyException(request.UserId);
             }
 
@@ -66,7 +67,7 @@ namespace BDJoinSN.Identity.Repositories
 
             var results = await _userManager.UpdateAsync(appUser);
 
-            if (results.Succeeded)  
+            if (results.Succeeded)
             {
                 return true;
             }
@@ -88,10 +89,10 @@ namespace BDJoinSN.Identity.Repositories
             {
                 var term = $"%{searchTerm}%";
                 query = query.Where(u =>
-                    EF.Functions.ILike(u.UserName, term) ||      
-                    EF.Functions.ILike(u.DisplayName, term) ||   
-                    EF.Functions.ILike(u.Name, term) ||          
-                    EF.Functions.ILike(u.LastName, term)         
+                    EF.Functions.ILike(u.UserName, term) ||
+                    EF.Functions.ILike(u.DisplayName, term) ||
+                    EF.Functions.ILike(u.Name, term) ||
+                    EF.Functions.ILike(u.LastName, term)
                 );
             }
 
@@ -117,13 +118,13 @@ namespace BDJoinSN.Identity.Repositories
                     LastName = user.LastName,
                     Biography = profile?.Biography,
                     ProfileImageUrl = profile?.ProfileImageUrl,
-                    IsDeleted = false 
+                    IsDeleted = false
                 });
             }
 
             return new PaginatedResult<UserSearchResult>(
-                results,        
-                totalCount,     
+                results,
+                totalCount,
                 pageIndex,
                 pageSize);
         }

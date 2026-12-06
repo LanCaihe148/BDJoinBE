@@ -9,9 +9,9 @@ namespace BDJoinSN.Application.Features.Users.Commands.UpdateProfilesCommand
 {
     public class UpdateUserProfileCommandHandler : IRequestHandler<UpdateUserProfileCommand, bool>
     {
-         private readonly IUnitOfWork _unitOfWork;
+        private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IUserUpdateService _userUpdateService; 
+        private readonly IUserUpdateService _userUpdateService;
         private readonly ILogger<UpdateUserProfileCommandHandler> _logger;
 
         public UpdateUserProfileCommandHandler(
@@ -49,7 +49,7 @@ namespace BDJoinSN.Application.Features.Users.Commands.UpdateProfilesCommand
                 {
                     profile.Biography = request.Biography;
                 }
-                    
+
                 if (!string.IsNullOrEmpty(request.Location))
                 {
                     profile.Location = request.Location;
@@ -76,11 +76,11 @@ namespace BDJoinSN.Application.Features.Users.Commands.UpdateProfilesCommand
                 }
                 profile.UpdatedAt = DateTime.UtcNow;
 
-                
+
                 _unitOfWork.ProfileRepository.UpdateEntity(profile);
                 await _unitOfWork.Complete();
- 
-                
+
+
                 _logger.LogInformation($"Perfil del usuario {request.UserId} actualizado correctamente");
 
                 await _unitOfWork.UserRepository.UpdateAppUser(request);

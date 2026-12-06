@@ -20,7 +20,7 @@ namespace BDJoinSN.API.Controllers
             _logger = logger;
         }
 
-        
+
         [HttpGet]
         [ProducesResponseType(typeof(FeedResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -30,19 +30,19 @@ namespace BDJoinSN.API.Controllers
         {
             try
             {
-                
+
                 if (pageIndex < 1)
                     return BadRequest(new { error = "pageIndex debe ser mayor o igual a 1" });
 
                 if (pageSize < 1 || pageSize > 50)
                     return BadRequest(new { error = "pageSize debe estar entre 1 y 50" });
 
-                
+
                 var userId = User.FindFirstValue("uid")
                     ?? User.FindFirstValue(ClaimTypes.NameIdentifier)
                     ?? throw new UnauthorizedAccessException("Usuario no autenticado");
 
-                
+
                 var query = new GetPostByFriendQuery
                 {
                     UserId = userId,
@@ -50,7 +50,7 @@ namespace BDJoinSN.API.Controllers
                     PageSize = pageSize
                 };
 
-                
+
                 var response = await _mediator.Send(query);
 
                 return Ok(response);

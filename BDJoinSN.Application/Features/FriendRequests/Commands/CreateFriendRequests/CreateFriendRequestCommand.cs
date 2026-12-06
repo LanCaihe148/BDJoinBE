@@ -9,8 +9,8 @@ namespace BDJoinSN.Application.Features.FriendRequests.Commands.CreateFriendRequ
         public string ReceiverId { get; set; } = string.Empty;
         public FriendRequestStatus Status { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-        
 
-       
+
+
     }
 }

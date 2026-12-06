@@ -39,46 +39,50 @@ namespace BDJoinSN.Identity.Services
 
         public async Task<bool> Delete(string userId)
         {
-            
+
             if (string.IsNullOrEmpty(userId))
-        throw new BadRequestException("El ID del usuario no puede estar vacío");
+                throw new BadRequestException("El ID del usuario no puede estar vacío");
 
-        
-        var appUser = await _userManager.FindByIdAsync(userId);
-        if (appUser == null)
-            throw new NotFoundException("Usuario", userId);
 
-        await _unitOfWork.DeleteUserRelatedDataAsync(userId);
+            var appUser = await _userManager.FindByIdAsync(userId);
+            if (appUser == null)
+                throw new NotFoundException("Usuario", userId);
 
-        
-        var result = await _userManager.DeleteAsync(appUser);
+            await _unitOfWork.DeleteUserRelatedDataAsync(userId);
 
-        if (!result.Succeeded)
-        {
-            var errors = string.Join("; ", result.Errors.Select(e => e.Description));
-            throw new BadRequestException($"Error al eliminar usuario: {errors}");
-        }
 
-        _logger.LogInformation($"Usuario {userId} eliminado correctamente junto con todos sus datos");
-        return true;
-            
+            var result = await _userManager.DeleteAsync(appUser);
+
+            if (!result.Succeeded)
+            {
+                var errors = string.Join("; ", result.Errors.Select(e => e.Description));
+                throw new BadRequestException($"Error al eliminar usuario: {errors}");
+            }
+
+            _logger.LogInformation($"Usuario {userId} eliminado correctamente junto con todos sus datos");
+            return true;
+
         }
 
         public async Task<AuthResponse> Login(AuthRequest request)
         {
             ApplicationUser? findUser = null;
-            bool isEmail = IsValidEmail(request.Email); 
+            bool isEmail = IsValidEmail(request.Email);
 
-            if(isEmail){
-                
+            if (isEmail)
+            {
+
                 findUser = await _userManager.FindByEmailAsync(request.Email);
 
-                if (findUser == null){
+                if (findUser == null)
+                {
                     _logger.LogWarning($"Intento de login con email no registrado: {request.Email}");
                     throw new NotFoundException("Email", request.Email);
                 }
 
-            }else{
+            }
+            else
+            {
                 var usernameToSearch = string.IsNullOrWhiteSpace(request.Username) ? request.Email : request.Username;
 
                 findUser = await _userManager.FindByNameAsync(usernameToSearch);
@@ -90,25 +94,28 @@ namespace BDJoinSN.Identity.Services
             }
 
             var resultado = await _signInManager.PasswordSignInAsync(findUser.UserName, request.Password, false, lockoutOnFailure: false);
-            if (!resultado.Succeeded){
+            if (!resultado.Succeeded)
+            {
                 _logger.LogWarning($"Intento de login fallido para: {findUser.UserName}");
                 throw new BadRequestException("Las credenciales son incorrectas. Verifica tu email y contraseña.");
             }
 
             var token = await GenerateToken(findUser);
-            var authResponse = new AuthResponse { 
+            var authResponse = new AuthResponse
+            {
                 Id = findUser.Id,
                 Token = new JwtSecurityTokenHandler().WriteToken(token),
                 Email = findUser.Email,
                 Username = findUser.UserName
             };
 
-            return authResponse; 
+            return authResponse;
         }
 
         public async Task<RegistrationResponse> Register(RegistrationRequest request)
         {
-            if (string.IsNullOrEmpty(request.RepeatPassword)){
+            if (string.IsNullOrEmpty(request.RepeatPassword))
+            {
                 _logger.LogWarning($"Intento de registro sin repetir contraseña");
                 throw new BadRequestException("Debe de repetir la contraseña");
             }
@@ -119,18 +126,20 @@ namespace BDJoinSN.Identity.Services
             }
 
             var userEmail = await _userManager.FindByEmailAsync(request.Email);
-            if(userEmail != null){
+            if (userEmail != null)
+            {
                 _logger.LogWarning("Intento de registro con email existente");
                 throw new BadRequestException($"El email {request.Email} ya esta en uso.");
             }
             var userUsrName = await _userManager.FindByNameAsync(request.Username);
 
-            if(userUsrName != null){
+            if (userUsrName != null)
+            {
                 _logger.LogWarning("Intento de registro con username existente");
                 throw new BadRequestException($"El username {request.Username} ya esta en uso.");
             }
 
-        
+
 
             var user = new ApplicationUser
             {
@@ -145,16 +154,17 @@ namespace BDJoinSN.Identity.Services
 
             var result = await _userManager.CreateAsync(user, request.Password);
 
-            if(!result.Succeeded){
+            if (!result.Succeeded)
+            {
                 var errors = result.Errors.Select(e => e.Description);
                 var errorMessage = string.Join("; ", errors);
 
                 _logger.LogWarning($"Error al crear usuario: {errorMessage}");
 
-                
+
                 throw new BadRequestException($"Error al registrar usuario: {errorMessage}");
             }
-            
+
 
             await _userManager.AddToRoleAsync(user, "AuthUser");
 
@@ -162,7 +172,7 @@ namespace BDJoinSN.Identity.Services
                user.Id,
                request.Name,
                request.Lastname,
-               $"{request.Name} {request.Lastname}", 
+               $"{request.Name} {request.Lastname}",
                request.Username,
                request.Biography
            );
@@ -185,7 +195,7 @@ namespace BDJoinSN.Identity.Services
 
             var roleClaims = new List<Claim>();
 
-            foreach(var role in roles)
+            foreach (var role in roles)
             {
                 roleClaims.Add(new Claim(ClaimTypes.Role, role));
             }
@@ -228,6 +238,6 @@ namespace BDJoinSN.Identity.Services
             }
         }
 
-        
+
     }
 }

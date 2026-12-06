@@ -5,7 +5,7 @@ using BDJoinSN.Application.Features.FriendRequests.Queries.GetSentRequest;
 using BDJoinSN.Application.Models;
 using BDJoinSN.Application.Models.Pagination;
 using BDJoinSN.Domain;
-using MediatR;  
+using MediatR;
 using Microsoft.Extensions.Logging;
 
 namespace BDJoinSN.Application.Features.FriendRequests.Queries.GetPendingRequests
@@ -30,7 +30,7 @@ namespace BDJoinSN.Application.Features.FriendRequests.Queries.GetPendingRequest
                 if (string.IsNullOrEmpty(request.UserId))
                     throw new BadRequestException("El ID del usuario es requerido.");
 
-                
+
                 var pendingRequests = await _unitOfWork.FriendRepository.GetPendingRequestsForUserAsync(request.UserId);
 
                 if (!pendingRequests.Any())
@@ -42,7 +42,7 @@ namespace BDJoinSN.Application.Features.FriendRequests.Queries.GetPendingRequest
                         request.PageSize);
                 }
 
-                
+
                 var result = new List<PendingFriendRequestDto>();
                 foreach (var fr in pendingRequests)
                 {
@@ -62,12 +62,12 @@ namespace BDJoinSN.Application.Features.FriendRequests.Queries.GetPendingRequest
                     });
                 }
 
-                
+
                 result = result
                     .OrderByDescending(r => r.CreatedAt)
                     .ToList();
 
-               
+
                 var totalCount = result.Count;
                 var pagedItems = result
                     .Skip((request.PageIndex - 1) * request.PageSize)

@@ -37,30 +37,31 @@ namespace BDJoinSN.Application.Features.FriendRequests.Commands.CancelFriendRequ
                     throw new BadRequestException("El User Id de la solicitud es requerido");
                 }
 
-                if (!int.TryParse(request.RequestId, out int requestId)) {
+                if (!int.TryParse(request.RequestId, out int requestId))
+                {
                     throw new BadRequestException("El ID de la solicitud debe ser un número válido.");
                 }
 
                 var friendRequest = await _unitOfWork.FriendRepository.GetByIdAsnc(requestId);
-                
+
                 if (friendRequest == null)
                     throw new NotFoundException(nameof(FriendRequest), requestId);
 
-                
+
                 if (friendRequest.SenderId != request.UserId)
                 {
                     _logger.LogWarning($"Usuario {request.UserId} intentó cancelar solicitud {requestId} sin ser el remitente. Remitente real: {friendRequest.SenderId}");
                     throw new BadRequestException("No tienes permiso para cancelar esta solicitud. Solo el remitente puede hacerlo.");
                 }
 
-                
+
                 if (friendRequest.Status != FriendRequestStatus.Pending)
                 {
                     _logger.LogWarning($"Usuario {request.UserId} intentó cancelar solicitud {requestId} que no está pendiente. Estado actual: {friendRequest.Status}");
                     throw new BadRequestException($"Esta solicitud ya ha sido procesada. Estado actual: {friendRequest.Status}");
                 }
 
-                
+
                 _unitOfWork.FriendRepository.DeleteFR(friendRequest);
                 await _unitOfWork.Complete();
 

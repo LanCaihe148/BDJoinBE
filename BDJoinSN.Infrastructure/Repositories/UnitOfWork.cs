@@ -18,7 +18,7 @@ namespace BDJoinSN.Infrastructure.Repositories
         private readonly UserManager<ApplicationUser> _userManager;
         private IPostRepository _postRepository;
         private IUserRepository _userRepository;
-         private readonly IUserInfoService _userInfo;
+        private readonly IUserInfoService _userInfo;
         private IProfileRepository _profileRepository;
         private IFriendRepository _friendRepository;
 
@@ -30,7 +30,7 @@ namespace BDJoinSN.Infrastructure.Repositories
 
         public IFriendRepository FriendRepository => _friendRepository ??= new FriendRepository(_context, _userInfo);
 
-       
+
         public UnitOfWork(BDJoinDbContext context, UserManager<ApplicationUser> userManager, IUserInfoService userInfo)
         {
             _context = context;
@@ -40,13 +40,15 @@ namespace BDJoinSN.Infrastructure.Repositories
 
         public IAsyncRepository<TEntity, TId> Repository<TEntity, TId>() where TEntity : BaseDomainModel<TId>
         {
-            if(_repositories == null){
+            if (_repositories == null)
+            {
                 _repositories = new Hashtable();
             }
 
             var type = typeof(TEntity).Name;
 
-            if (!_repositories.ContainsKey(type)){
+            if (!_repositories.ContainsKey(type))
+            {
                 var repositoryType = typeof(RepositoryBase<,>);
                 var repositoryInstace = Activator.CreateInstance(repositoryType.MakeGenericType(typeof(TEntity), typeof(TId)), _context);
                 _repositories.Add(type, repositoryInstace);
@@ -62,10 +64,10 @@ namespace BDJoinSN.Infrastructure.Repositories
 
         public async Task DeleteUserRelatedDataAsync(string userId)
         {
-            
+
             await FriendRepository.DeleteFriendRequestsByUserIdAsync(userId);
 
-            
+
             var posts = await _context.Posts
                 .Where(p => p.UserId == userId)
                 .ToListAsync();
@@ -75,14 +77,14 @@ namespace BDJoinSN.Infrastructure.Repositories
                 _context.Posts.RemoveRange(posts);
             }
 
-            
+
             var profile = await _context.UserProfiles.FirstOrDefaultAsync(p => p.Id == userId);
             if (profile != null)
             {
                 _context.UserProfiles.Remove(profile);
             }
 
-           
+
             await _context.SaveChangesAsync();
         }
 

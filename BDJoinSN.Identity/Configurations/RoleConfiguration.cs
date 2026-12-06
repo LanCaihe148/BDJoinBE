@@ -11,9 +11,9 @@ namespace BDJoinSN.Identity.Configurations
             builder.HasData(
                 new IdentityRole
                 {
-                Id = "49df5039-78fa-4378-9dbb-b65e7511edd5",
-                Name = "Administrator",
-                NormalizedName = "ADMINISTRATOR"
+                    Id = "49df5039-78fa-4378-9dbb-b65e7511edd5",
+                    Name = "Administrator",
+                    NormalizedName = "ADMINISTRATOR"
                 },
                 new IdentityRole
                 {

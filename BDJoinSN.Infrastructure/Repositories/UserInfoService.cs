@@ -16,7 +16,7 @@ namespace BDJoinSN.Infrastructure.Repositories
 
         public async Task<(string UserId, string Username, string? DisplayName, string? AvatarUrl)> GetUserInfoAsync(string userId)
         {
-            
+
             var profile = await _context.UserProfiles
                 .FirstOrDefaultAsync(p => p.Id == userId);
 
@@ -25,7 +25,7 @@ namespace BDJoinSN.Infrastructure.Repositories
 
             return (
                 profile.Id,
-                profile.UserName ?? string.Empty, 
+                profile.UserName ?? string.Empty,
                 profile.DisplayName,
                 profile.ProfileImageUrl
             );

@@ -42,7 +42,7 @@ namespace BDJoinSN.API.Controllers
         {
             try
             {
-                
+
                 var senderId = User.FindFirstValue("uid")
                     ?? throw new UnauthorizedAccessException("No se pudo identificar al usuario.");
 
@@ -227,19 +227,19 @@ namespace BDJoinSN.API.Controllers
         {
             try
             {
-                
+
                 if (pageIndex < 1)
                     return BadRequest(new { error = "pageIndex debe ser mayor o igual a 1" });
 
                 if (pageSize < 1 || pageSize > 50)
                     return BadRequest(new { error = "pageSize debe estar entre 1 y 50" });
 
-                
+
                 var userId = User.FindFirstValue("uid")
                     ?? User.FindFirstValue(ClaimTypes.NameIdentifier)
                     ?? throw new UnauthorizedAccessException("Usuario no autenticado");
 
-                
+
                 var query = new GetFriendsQuery
                 {
                     UserId = userId,
@@ -250,7 +250,7 @@ namespace BDJoinSN.API.Controllers
                     SortDescending = sortDescending
                 };
 
-             
+
                 var result = await _mediator.Send(query);
 
                 return Ok(result);

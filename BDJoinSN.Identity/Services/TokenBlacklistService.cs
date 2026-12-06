@@ -20,8 +20,9 @@ namespace BDJoinSN.Identity.Services
 
         public Task<bool> IsTokenBlacklistedAsync(string token)
         {
-            if(_blacklist.TryGetValue(token, out var expiry)){
-                if(expiry < DateTime.UtcNow)
+            if (_blacklist.TryGetValue(token, out var expiry))
+            {
+                if (expiry < DateTime.UtcNow)
                 {
                     _blacklist.TryRemove(token, out _);
                     return Task.FromResult(false);

@@ -19,7 +19,7 @@ namespace BDJoinSN.Identity.Services
             if (user == null)
                 throw new NotFoundException("Usuario", userId);
 
-            
+
             user.DisplayName = displayName;
             var result = await _userManager.UpdateAsync(user);
 
@@ -56,7 +56,7 @@ namespace BDJoinSN.Identity.Services
             if (user == null)
                 throw new NotFoundException("Usuario", userId);
 
-            
+
             if (!string.IsNullOrEmpty(displayName) && user.DisplayName != displayName)
             {
                 user.DisplayName = displayName;

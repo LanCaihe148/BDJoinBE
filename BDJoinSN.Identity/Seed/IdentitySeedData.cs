@@ -20,11 +20,11 @@ namespace BDJoinSN.Identity.Seed
             {
                 using var scope = serviceProvider.CreateScope();
 
-               
+
                 var authService = scope.ServiceProvider.GetRequiredService<IAuthService>();
                 var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
 
-               
+
                 var roles = new[] { "Administrator", "Operator", "AuthUser" };
                 foreach (var role in roles)
                 {
@@ -55,11 +55,11 @@ namespace BDJoinSN.Identity.Seed
                 }
                 catch (Exception ex)
                 {
-                    
+
                     logger.LogInformation("ℹUsuario administrador ya existe");
                 }
 
-              
+
                 var faker = new Faker("es");
                 var createdCount = 0;
                 var password = "Password123!";

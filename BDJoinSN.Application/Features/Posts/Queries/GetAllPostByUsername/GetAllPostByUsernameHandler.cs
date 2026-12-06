@@ -21,7 +21,8 @@ namespace BDJoinSN.Application.Features.Posts.Queries.GetAllPostByUsername
         public async Task<PaginatedResult<PostDto>> Handle(GetAllPostByUsernameQuery request, CancellationToken cancellationToken)
         {
 
-            if (string.IsNullOrEmpty(request.Username)){
+            if (string.IsNullOrEmpty(request.Username))
+            {
                 throw new NullOrEmptyException(nameof(request.Username));
             }
 

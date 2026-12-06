@@ -10,7 +10,7 @@ namespace BDJoinSN.Application.Models.Identity
         public string? LastName { get; set; }
         public string? Biography { get; set; }
         public string? ProfileImageUrl { get; set; }
-        public string? RelationshipStatus { get; set; } 
+        public string? RelationshipStatus { get; set; }
         public bool IsDeleted { get; set; }
     }
 }

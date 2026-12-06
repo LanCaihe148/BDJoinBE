@@ -14,19 +14,19 @@ namespace BDJoinSN.Application
     {
         public static IServiceCollection AddApplicationServices(this IServiceCollection services)
         {
-            
+
             services.AddAutoMapper(cfg => { }, typeof(MappingProfile));
 
-            
+
             services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 
-            
+
             services.AddMediatR(cfg =>
             {
                 cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly());
             });
 
-            
+
             services.AddTransient(typeof(IPipelineBehavior<,>), typeof(UnhandledExceptionBehaviour<,>));
             services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehaviour<,>));
 

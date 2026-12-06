@@ -29,7 +29,7 @@ namespace BDJoinSN.Application.Features.Posts.Queries.GetPostsById
         {
             try
             {
-                
+
                 var post = await _unitOfWork.PostRepository.GetByIdAsync(request.Id);
 
                 if (post == null)
@@ -38,7 +38,7 @@ namespace BDJoinSN.Application.Features.Posts.Queries.GetPostsById
                     throw new NotFoundException(nameof(Post), request.Id);
                 }
 
-                
+
                 var postDto = _mapper.Map<PostDto>(post);
 
                 _logger.LogInformation("Post {PostId} obtenido exitosamente", request.Id);

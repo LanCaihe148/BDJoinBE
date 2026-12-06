@@ -27,7 +27,7 @@ namespace BDJoinSN.Application.Features.Posts.Queries.GetPostsByFriend
         {
             try
             {
-                
+
                 var friendIds = await GetFriendIdsAsync(request.UserId);
                 var friendsOffriends = await _unitOfWork.FriendRepository.GetFriendSugg(request.UserId);
 
@@ -53,19 +53,19 @@ namespace BDJoinSN.Application.Features.Posts.Queries.GetPostsByFriend
                     };
                 }
 
-                
+
                 var totalCount = await _unitOfWork.PostRepository.GetFeedCountAsync(friendsOffriends, friendIds, request.UserId);
                 //var toa = await _unitOfWork.PostRepository.GetFeedCountAsync(friendsOffriends, request.UserId);
-                
+
                 var posts = await _unitOfWork.PostRepository.GetFeedAsync(
                     friendsOffriends,
                     friendIds,
                     request.UserId,
                     request.PageIndex,
                     request.PageSize);
-                
+
                 var postDtos = _mapper.Map<List<PostDto>>(posts);
-                
+
                 var totalPages = (int)Math.Ceiling((double)totalCount / request.PageSize);
 
                 _logger.LogInformation("Feed obtenido para usuario {UserId}: {Count} posts (página {PageIndex} de {TotalPages})",

@@ -19,9 +19,9 @@ namespace BDJoinSN.Infrastructure.Persistance
 
             builder.Entity<UserProfile>(entity =>
             {
-                entity.HasKey(up => up.Id);  
+                entity.HasKey(up => up.Id);
                 entity.Property(up => up.Id).HasMaxLength(450);
-                
+
             });
 
             builder.Entity<FriendRequest>(entity =>
@@ -58,15 +58,15 @@ namespace BDJoinSN.Infrastructure.Persistance
                     .IsRequired()
                     .HasColumnType("text");
 
-                
+
                 entity.HasIndex(p => p.UserId);
                 entity.HasIndex(p => p.CreatedDate);
 
-                 
-                 entity.HasOne<UserProfile>()
-                     .WithMany()
-                     .HasForeignKey(p => p.UserId)
-                     .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne<UserProfile>()
+                    .WithMany()
+                    .HasForeignKey(p => p.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
         }
     }

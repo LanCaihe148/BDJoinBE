@@ -37,15 +37,15 @@ namespace BDJoinSN.API.Controllers
             try
             {
                 var response = await _authService.Login(request);
-                
+
                 return Ok(response);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 _logger.LogError(ex, "Error al Intentar loggear");
-                return StatusCode(500, new { error = "Error al procesar el loggeo"});
+                return StatusCode(500, new { error = "Error al procesar el loggeo" });
             }
-            
+
         }
 
         [HttpPost("Register")]
@@ -55,15 +55,15 @@ namespace BDJoinSN.API.Controllers
 
             try
             {
-                
-            var response = await _authService.Register(request);
 
-            return Ok(response);                
+                var response = await _authService.Register(request);
+
+                return Ok(response);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 _logger.LogError("Error al intentar registrarse");
-                return StatusCode(500, new { error = "Error al procesar la solicitud de registro"});
+                return StatusCode(500, new { error = "Error al procesar la solicitud de registro" });
             }
 
         }
@@ -75,7 +75,7 @@ namespace BDJoinSN.API.Controllers
         {
             try
             {
-                
+
                 var authHeader = Request.Headers["Authorization"].ToString();
 
                 if (string.IsNullOrEmpty(authHeader))
@@ -83,7 +83,7 @@ namespace BDJoinSN.API.Controllers
                     return BadRequest(new { error = "No se proporcionó token" });
                 }
 
-                
+
                 var token = authHeader.StartsWith("Bearer ")
                     ? authHeader.Substring(7)
                     : authHeader;
@@ -93,14 +93,14 @@ namespace BDJoinSN.API.Controllers
                     return BadRequest(new { error = "Token inválido" });
                 }
 
-                
+
                 var handler = new JwtSecurityTokenHandler();
                 if (handler.CanReadToken(token))
                 {
                     var jwtToken = handler.ReadJwtToken(token);
                     var expiry = jwtToken.ValidTo;
 
-                    
+
                     await _tokenBlacklistService.AddToBlacklistAsync(token, expiry);
                 }
 
@@ -112,10 +112,10 @@ namespace BDJoinSN.API.Controllers
                 _logger.LogError(ex, "Error al cerrar sesión");
                 return StatusCode(500, new { error = "Error al cerrar sesión" });
             }
-        
+
         }
-        
-        
+
+
         [HttpDelete("Delete")]
         [Authorize]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -132,7 +132,7 @@ namespace BDJoinSN.API.Controllers
 
                 var result = await _authService.Delete(userId);
 
-                
+
                 var token = Request.Headers["Authorization"].ToString().Replace("Bearer ", "");
                 if (!string.IsNullOrEmpty(token))
                 {
@@ -145,10 +145,10 @@ namespace BDJoinSN.API.Controllers
                 }
 
                 _logger.LogInformation($"Cuenta {userId} eliminada correctamente");
-                return Ok(new 
-                { 
+                return Ok(new
+                {
                     message = "Cuenta eliminada correctamente",
-                    success = result 
+                    success = result
                 });
             }
             catch (NotFoundException ex)
@@ -166,7 +166,7 @@ namespace BDJoinSN.API.Controllers
             }
         }
 
-        
+
         [HttpPost("Change-password")]
         [Authorize]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -177,7 +177,7 @@ namespace BDJoinSN.API.Controllers
         {
             try
             {
-               
+
                 if (string.IsNullOrWhiteSpace(request.CurrentPassword))
                     return BadRequest(new { error = "La contraseña actual es requerida." });
 
@@ -187,23 +187,23 @@ namespace BDJoinSN.API.Controllers
                 if (string.IsNullOrWhiteSpace(request.ConfirmNewPassword))
                     return BadRequest(new { error = "Debes confirmar la nueva contraseña." });
 
-                
+
                 if (request.NewPassword != request.ConfirmNewPassword)
                     return BadRequest(new { error = "La nueva contraseña y la confirmación no coinciden." });
 
                 if (request.CurrentPassword == request.NewPassword)
                     return BadRequest(new { error = "La nueva contraseña no puede ser igual a la actual." });
 
-                
+
                 if (request.NewPassword.Length < 6)
                     return BadRequest(new { error = "La nueva contraseña debe tener al menos 6 caracteres." });
 
-                
+
                 var userId = User.FindFirstValue("uid")
                     ?? User.FindFirstValue(ClaimTypes.NameIdentifier)
                     ?? throw new UnauthorizedAccessException("Usuario no autenticado");
 
-                
+
                 var command = new ChangePasswordCommand
                 {
                     UserId = userId,
@@ -212,15 +212,15 @@ namespace BDJoinSN.API.Controllers
                     InvalidateOtherSessions = request.InvalidateOtherSessions
                 };
 
-                
+
                 var result = await _mediator.Send(command);
 
-                
+
                 return Ok(new
                 {
                     message = "Contraseña actualizada exitosamente",
                     success = result,
-                    
+
                 });
             }
             catch (NotFoundException)

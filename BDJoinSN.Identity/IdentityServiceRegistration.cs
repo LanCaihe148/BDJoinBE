@@ -23,16 +23,16 @@ namespace BDJoinSN.Identity
                 b => b.MigrationsAssembly(typeof(BDJoinSNIdentityDbContext).Assembly.FullName)));
             services.AddIdentity<ApplicationUser, IdentityRole>(options =>
             {
-                options.Password.RequireDigit = false;          
-                options.Password.RequireLowercase = false;     
-                options.Password.RequireUppercase = false;      
-                options.Password.RequireNonAlphanumeric = false; 
-                options.Password.RequiredLength = 8;           
+                options.Password.RequireDigit = false;
+                options.Password.RequireLowercase = false;
+                options.Password.RequireUppercase = false;
+                options.Password.RequireNonAlphanumeric = false;
+                options.Password.RequiredLength = 8;
 
-               
+
                 options.User.RequireUniqueEmail = true;
 
-                
+
                 options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
                 options.Lockout.MaxFailedAccessAttempts = 5;
                 options.Lockout.AllowedForNewUsers = true;

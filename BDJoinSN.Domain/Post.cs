@@ -8,5 +8,6 @@ namespace BDJoinSN.Domain
         public string? Author { get; set; }
         public string? Content { get; set; }
 
+
     }
 }

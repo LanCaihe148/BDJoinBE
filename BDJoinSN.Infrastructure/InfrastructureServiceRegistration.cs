@@ -33,7 +33,7 @@ namespace BDJoinSN.Infrastructure
             services.AddScoped<IPostRepository, PostRepository>();
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<IUserInfoService, UserInfoService>();
-            
+
             services.AddScoped<IProfileService, ProfileService>();
             services.AddScoped<IProfileCreationService, ProfileCreationService>();
 

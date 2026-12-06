@@ -5,7 +5,7 @@ namespace BDJoinSN.Application.Features.Users.Commands.UpdateProfilesCommand
 {
     public class UpdateUserProfileCommandValidator : AbstractValidator<UpdateUserProfileCommand>
     {
-        public UpdateUserProfileCommandValidator() 
+        public UpdateUserProfileCommandValidator()
         {
             RuleFor(x => x.Name)
                 .MaximumLength(50).WithMessage("El nombre no puede exceder 50 caracteres")
@@ -23,7 +23,7 @@ namespace BDJoinSN.Application.Features.Users.Commands.UpdateProfilesCommand
             RuleFor(x => x.Location)
                 .MaximumLength(100).WithMessage("La ubicación no puede exceder 100 caracteres");
 
-            
+
 
             RuleFor(x => x.Birthday)
                 .Must(NoSerFutura).WithMessage("La fecha de nacimiento no puede ser futura")
@@ -31,7 +31,7 @@ namespace BDJoinSN.Application.Features.Users.Commands.UpdateProfilesCommand
                 .Must(TenerAlMenos13Anios).WithMessage("Debes tener al menos 13 años para usar esta red social")
                 .When(x => x.Birthday.HasValue);
         }
-        
+
 
         private bool NoSerFutura(DateTime? birthday)
             => !birthday.HasValue || birthday.Value.Date <= DateTime.UtcNow.Date;

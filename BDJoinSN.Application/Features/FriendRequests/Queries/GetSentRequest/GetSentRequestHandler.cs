@@ -63,27 +63,28 @@ namespace BDJoinSN.Application.Features.FriendRequests.Queries.GetSentRequest
                     });
 
                 }
-                    result = result.OrderByDescending(r => r.CreatedAt).ToList();
+                result = result.OrderByDescending(r => r.CreatedAt).ToList();
 
-                    var totalCount = result.Count;
-                    var pagedItems = result.
-                        Skip((request.PageIndex - 1) * request.PageSize).Take(request.PageSize).ToList();
+                var totalCount = result.Count;
+                var pagedItems = result.
+                    Skip((request.PageIndex - 1) * request.PageSize).Take(request.PageSize).ToList();
 
-                    _logger.LogInformation($"Solicitudes salientes obtenidas para usuario {request.UserId}: {pagedItems.Count} de {totalCount}");
+                _logger.LogInformation($"Solicitudes salientes obtenidas para usuario {request.UserId}: {pagedItems.Count} de {totalCount}");
 
-                    return new PaginatedResult<SentFriendsDto>(
-                        pagedItems,
-                        totalCount,
-                        request.PageIndex,
-                        request.PageSize);
-                }
-                catch (Exception ex) {
+                return new PaginatedResult<SentFriendsDto>(
+                    pagedItems,
+                    totalCount,
+                    request.PageIndex,
+                    request.PageSize);
+            }
+            catch (Exception ex)
+            {
                 _logger.LogError(ex, "Error al obtener solicitudes salientes para usuario {UserId}", request.UserId);
                 throw;
-                }   
+            }
 
-                
-            
+
+
         }
     }
 }

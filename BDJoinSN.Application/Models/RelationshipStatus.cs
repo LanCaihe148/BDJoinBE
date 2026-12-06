@@ -7,6 +7,6 @@ namespace BDJoinSN.Application.Models
         None,
         PendingSent,
         PendingReceived,
-        Friends         
+        Friends
     }
 }

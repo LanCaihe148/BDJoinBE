@@ -15,10 +15,10 @@ namespace BDJoinSN.Infrastructure.Repositories
     public class ProfileRepository : RepositoryBase<UserProfile, string>, IProfileRepository
     {
 
-        
+
         public ProfileRepository(BDJoinDbContext context) : base(context)
         {
-           
+
         }
 
         public async Task<UserProfile?> GetByUserIdAsync(string userId)
@@ -27,7 +27,7 @@ namespace BDJoinSN.Infrastructure.Repositories
                 .FirstOrDefaultAsync(p => p.Id == userId);
         }
 
-        
+
 
         public async Task<bool> ExistsByUserIdAsync(string userId)
         {
@@ -64,7 +64,7 @@ namespace BDJoinSN.Infrastructure.Repositories
         {
             var profile = await _context.UserProfiles.FirstOrDefaultAsync(p => p.Id == userId);
 
-            if(profile == null)
+            if (profile == null)
             {
                 return null;
             }
@@ -80,15 +80,16 @@ namespace BDJoinSN.Infrastructure.Repositories
 
         public async Task<bool> DeleteProfile(string userId)
         {
-             
-            if (string.IsNullOrEmpty(userId)){
+
+            if (string.IsNullOrEmpty(userId))
+            {
                 throw new BadRequestException("El ID del usuario no puede estar vacío");
             }
-            
+
             var profile = await _context.UserProfiles
                 .FirstOrDefaultAsync(p => p.Id == userId);
-            
-            
+
+
             if (profile != null)
             {
                 _context.UserProfiles.Remove(profile);

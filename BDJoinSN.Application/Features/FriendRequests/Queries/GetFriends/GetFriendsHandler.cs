@@ -30,11 +30,11 @@ namespace BDJoinSN.Application.Features.FriendRequests.Queries.GetFriends
         {
             try
             {
-                
+
                 if (string.IsNullOrEmpty(request.UserId))
                     throw new BadRequestException("El ID del usuario es requerido.");
 
-                
+
                 var friendRequests = await _unitOfWork.FriendRepository.GetAllFriendsAsync(request.UserId);
 
                 if (!friendRequests.Any())
@@ -42,15 +42,15 @@ namespace BDJoinSN.Application.Features.FriendRequests.Queries.GetFriends
                     return new PaginatedResult<FriendDto>(new List<FriendDto>(), 0, request.PageIndex, request.PageSize);
                 }
 
-                
+
                 var friends = new List<FriendDto>();
 
                 foreach (var fr in friendRequests)
                 {
-                    
+
                     var friendId = fr.SenderId == request.UserId ? fr.ReceiverId : fr.SenderId;
 
-                    
+
                     var profile = await _unitOfWork.ProfileRepository.GetByUserIdAsync(friendId);
                     if (profile == null) continue;
 
@@ -64,7 +64,7 @@ namespace BDJoinSN.Application.Features.FriendRequests.Queries.GetFriends
                     });
                 }
 
-                
+
                 if (!string.IsNullOrWhiteSpace(request.SearchTerm))
                 {
                     var term = request.SearchTerm.ToLowerInvariant();
@@ -74,7 +74,7 @@ namespace BDJoinSN.Application.Features.FriendRequests.Queries.GetFriends
                     ).ToList();
                 }
 
-                
+
                 friends = request.SortBy?.ToLower() switch
                 {
                     "displayname" => request.SortDescending
@@ -88,7 +88,7 @@ namespace BDJoinSN.Application.Features.FriendRequests.Queries.GetFriends
                         : friends.OrderBy(f => f.Username).ToList()
                 };
 
-                
+
                 var totalCount = friends.Count;
                 var pagedItems = friends
                     .Skip((request.PageIndex - 1) * request.PageSize)

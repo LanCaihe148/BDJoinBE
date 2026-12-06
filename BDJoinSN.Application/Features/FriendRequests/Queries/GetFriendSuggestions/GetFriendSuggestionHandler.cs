@@ -27,7 +27,7 @@ public class GetFriendSuggestionHandler : IRequestHandler<GetFriendSuggestionsQu
         }
 
         var friends = await _unitOfWork.FriendRepository.GetFriendSuggDtos(request.Id);
-        
+
         var results = new PaginatedResult<FriendDto>
         {
             PageIndex = request.pageIndex,
@@ -37,7 +37,7 @@ public class GetFriendSuggestionHandler : IRequestHandler<GetFriendSuggestionsQu
         };
 
         return results;
-    
-        
+
+
     }
 }

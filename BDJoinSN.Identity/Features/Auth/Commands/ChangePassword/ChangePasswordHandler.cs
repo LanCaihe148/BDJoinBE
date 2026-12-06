@@ -25,7 +25,7 @@ namespace BDJoinSN.Identity.Features.Auth.Commands.ChangePassword
         {
             try
             {
-               
+
                 if (request == null)
                     throw new BadRequestException("La solicitud no puede estar vacía.");
 
@@ -38,21 +38,21 @@ namespace BDJoinSN.Identity.Features.Auth.Commands.ChangePassword
                 if (string.IsNullOrEmpty(request.NewPassword))
                     throw new BadRequestException("La nueva contraseña es requerida.");
 
-                
+
                 if (request.CurrentPassword == request.NewPassword)
                     throw new BadRequestException("La nueva contraseña no puede ser igual a la actual.");
 
-                
+
                 var user = await _userManager.FindByIdAsync(request.UserId);
                 if (user == null)
                     throw new NotFoundException(nameof(ApplicationUser), request.UserId);
 
-                
+
                 var isCurrentPasswordValid = await _userManager.CheckPasswordAsync(user, request.CurrentPassword);
                 if (!isCurrentPasswordValid)
                     throw new BadRequestException("La contraseña actual es incorrecta.");
 
-                
+
                 var result = await _userManager.ChangePasswordAsync(user, request.CurrentPassword, request.NewPassword);
 
                 if (!result.Succeeded)
@@ -62,10 +62,10 @@ namespace BDJoinSN.Identity.Features.Auth.Commands.ChangePassword
                     throw new BadRequestException($"Error al cambiar la contraseña: {errors}");
                 }
 
-                
+
                 if (request.InvalidateOtherSessions)
                 {
-                    
+
                     await _userManager.UpdateSecurityStampAsync(user);
 
                     _logger.LogInformation($"Sesiones invalidadas para usuario {request.UserId}");

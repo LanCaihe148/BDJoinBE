@@ -21,37 +21,37 @@ namespace BDJoinSN.Application.Features.Posts.Commands.DeletePost
         {
             try
             {
-                
+
                 if (request == null)
                     throw new BadRequestException("La solicitud no puede estar vacía.");
 
-                
+
                 if (request.PostId <= 0)
                     throw new BadRequestException("El ID del post debe ser un número positivo.");
 
-                
+
                 if (string.IsNullOrEmpty(request.UserId))
                     throw new BadRequestException("El ID del usuario es requerido.");
 
-                
+
                 var post = await _unitOfWork.PostRepository.GetByIdAsync(request.PostId);
 
-                
+
                 if (post == null)
                     throw new NotFoundException(nameof(Post), request.PostId);
 
-                
+
                 if (post.UserId != request.UserId)
                 {
                     _logger.LogWarning($"Usuario {request.UserId} intentó eliminar el post {request.PostId} sin ser el autor.");
                     throw new BadRequestException("No tienes permiso para eliminar este post. Solo el autor puede hacerlo.");
                 }
 
-                
+
                 _unitOfWork.PostRepository.DeleteEntity(post);
                 await _unitOfWork.Complete();
 
-                
+
 
                 _logger.LogInformation($"Post {request.PostId} eliminado por usuario {request.UserId}");
 

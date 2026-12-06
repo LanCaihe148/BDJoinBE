@@ -49,7 +49,7 @@ namespace BDJoinSN.Infrastructure.Repositories
                 userIds.AddRange(friendIds);
             }
 
-            if(fOfIds != null && fOfIds.Any())
+            if (fOfIds != null && fOfIds.Any())
             {
                 fofs.AddRange(fOfIds);
             }
@@ -75,16 +75,16 @@ namespace BDJoinSN.Infrastructure.Repositories
             }
             fofs.Add(currentUserId);
             var userIds = new List<string>();
-            if (friendIds != null && friendIds.Any()) 
+            if (friendIds != null && friendIds.Any())
             {
                 userIds.AddRange(friendIds);
             }
-              
+
             userIds.Add(currentUserId);
 
             return await _context.Posts
                 .CountAsync(p => userIds.Contains(p.UserId) || fofs.Contains(p.UserId));
         }
- 
+
     }
 }

@@ -21,7 +21,7 @@ namespace BDJoinSN.Infrastructure.Repositories
 
             if (existingProfile != null)
             {
-               
+
                 existingProfile.Name = name;
                 existingProfile.LastName = lastName;
                 existingProfile.UserName = userName;
@@ -33,7 +33,7 @@ namespace BDJoinSN.Infrastructure.Repositories
                 return;
             }
 
-            
+
             var profile = new UserProfile
             {
                 Id = userId,

@@ -30,7 +30,7 @@ namespace BDJoinSN.API.Controllers
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        public async Task<ActionResult> CreatePost([FromBody]CreatePostCommand request)
+        public async Task<ActionResult> CreatePost([FromBody] CreatePostCommand request)
         {
             var userId = User.FindFirstValue("uid")
                 ?? User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -57,19 +57,19 @@ namespace BDJoinSN.API.Controllers
         {
             try
             {
-              
+
                 if (id <= 0)
                 {
                     return BadRequest(new { error = "El ID debe ser un número positivo" });
                 }
 
-                
+
                 var query = new GetPostByIdQuery(id);
 
-                
+
                 var post = await _mediator.Send(query);
 
-                
+
                 return Ok(post);
             }
             catch (NotFoundException)
@@ -127,30 +127,30 @@ namespace BDJoinSN.API.Controllers
         [HttpPut("{id}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status403Forbidden)] 
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> UpdatePost(int id, [FromBody] UpdatePostRequest request)
         {
             try
             {
-                
+
                 if (id != request.Id)
                     return BadRequest(new { error = "El ID de la URL no coincide con el ID del cuerpo." });
 
                 if (id <= 0)
                     return BadRequest(new { error = "El ID debe ser un número positivo." });
 
-                
+
                 if (string.IsNullOrWhiteSpace(request.Content))
                     return BadRequest(new { error = "El contenido del post no puede estar vacío." });
 
-                
+
                 var userId = User.FindFirstValue("uid")
                     ?? User.FindFirstValue(ClaimTypes.NameIdentifier)
                     ?? throw new UnauthorizedAccessException("Usuario no autenticado");
 
-                
+
                 var command = new UpdatePostCommand
                 {
                     Id = id,
@@ -159,7 +159,7 @@ namespace BDJoinSN.API.Controllers
                     Author = request.Author
                 };
 
-           
+
                 var result = await _mediator.Send(command);
 
                 return Ok(new
@@ -198,14 +198,14 @@ namespace BDJoinSN.API.Controllers
         {
             try
             {
-                
+
                 if (pageIndex < 1)
                     return BadRequest(new { error = "pageIndex debe ser mayor o igual a 1" });
 
                 if (pageSize < 1 || pageSize > 50)
                     return BadRequest(new { error = "pageSize debe estar entre 1 y 50" });
 
-                
+
                 var query = new GetAllPostByUsernameQuery
                 {
                     Username = username,
@@ -213,7 +213,7 @@ namespace BDJoinSN.API.Controllers
                     PageSize = pageSize
                 };
 
-                
+
                 var result = await _mediator.Send(query);
 
                 return Ok(result);

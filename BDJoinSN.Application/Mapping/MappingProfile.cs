@@ -22,7 +22,7 @@ namespace BDJoinSN.Application.Mapping
                 .ForMember(dest => dest.CreatedBy, opt => opt.MapFrom(src => src.Author));
 
             CreateMap<Post, PostDto>();
-          
+
 
             CreateMap<UpdateUserProfileCommand, UserProfile>()
             .ForMember(dest => dest.Name, opt =>
@@ -64,7 +64,7 @@ namespace BDJoinSN.Application.Mapping
                 .ForMember(dest => dest.DisplayName, opt => opt.MapFrom(src => src.DisplayName))
                 .ForMember(dest => dest.ProfileImageUrl, opt => opt.MapFrom(src => src.ProfileImageUrl))
                 .ForMember(dest => dest.IsDeleted, opt => opt.Ignore())
-                .ForMember(dest => dest.DeletedAt, opt => opt.Ignore()); 
+                .ForMember(dest => dest.DeletedAt, opt => opt.Ignore());
         }
     }
 }

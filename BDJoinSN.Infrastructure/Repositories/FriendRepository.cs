@@ -14,7 +14,7 @@ namespace BDJoinSN.Infrastructure.Repositories
     {
         private readonly IUserInfoService _userinfoservice;
 
-        
+
         public FriendRepository(BDJoinDbContext context, IUserInfoService userinfo) : base(context)
         {
             _userinfoservice = userinfo;
@@ -90,8 +90,8 @@ namespace BDJoinSN.Infrastructure.Repositories
         {
             return await _context.FriendRequests
                 .Where(fr => fr.SenderId == userId && fr.Status == FriendRequestStatus.Pending)
-                .Include(fr => fr.Receiver)  
-                .OrderByDescending(fr => fr.CreatedAt)  
+                .Include(fr => fr.Receiver)
+                .OrderByDescending(fr => fr.CreatedAt)
                 .ToListAsync();
 
         }
@@ -134,13 +134,13 @@ namespace BDJoinSN.Infrastructure.Repositories
 
             var suggUsersId = new HashSet<string>();
 
-            for(int i=0; i<ownFriendsIds.Count(); i++)
+            for (int i = 0; i < ownFriendsIds.Count(); i++)
             {
                 var friendId = ownFriendsIds[i];
 
                 var friendsOfFriends = await GetAllFriendsAsync(friendId);
-                
-                for(int j=0; j<friendsOfFriends.Count(); j++)
+
+                for (int j = 0; j < friendsOfFriends.Count(); j++)
                 {
                     var fr = friendsOfFriends[j];
                     var potentialFriendId = fr.SenderId == friendId ? fr.ReceiverId : fr.SenderId;
@@ -159,7 +159,7 @@ namespace BDJoinSN.Infrastructure.Repositories
                     }
                     suggUsersId.Add(potentialFriendId);
 
-                    var suggestion= new FriendRequest
+                    var suggestion = new FriendRequest
                     {
                         SenderId = friendId,
                         ReceiverId = potentialFriendId,
@@ -169,7 +169,7 @@ namespace BDJoinSN.Infrastructure.Repositories
 
                     sugg.Add(suggestion);
 
-                    
+
                 }
             }
             return sugg;
@@ -242,7 +242,7 @@ namespace BDJoinSN.Infrastructure.Repositories
             if (!friends.Any())
             {
                 var userFriends = await GetAllFriendsAsync(userId);
-                for(int i = 0; i<userFriends.Count(); i++)
+                for (int i = 0; i < userFriends.Count(); i++)
                 {
                     var s = userFriends[i];
                     var userFDto = await _userinfoservice.GetUserInfoAsync(s.ReceiverId);
@@ -256,17 +256,18 @@ namespace BDJoinSN.Infrastructure.Repositories
                 }
                 return fSuggsDtos;
             }
-            for(int i = 0; i<friends.Count(); i++)
+            for (int i = 0; i < friends.Count(); i++)
             {
                 var et = friends[i];
                 var fDto = await _userinfoservice.GetUserInfoAsync(et);
-                    
-                    fSuggsDtos.Add(new FriendDto{
-                        UserId = et,
-                        Username = fDto.Username,
-                        DisplayName = fDto.DisplayName,
-                        AvatarUrl = fDto.AvatarUrl
-                    });
+
+                fSuggsDtos.Add(new FriendDto
+                {
+                    UserId = et,
+                    Username = fDto.Username,
+                    DisplayName = fDto.DisplayName,
+                    AvatarUrl = fDto.AvatarUrl
+                });
             }
 
             return fSuggsDtos;

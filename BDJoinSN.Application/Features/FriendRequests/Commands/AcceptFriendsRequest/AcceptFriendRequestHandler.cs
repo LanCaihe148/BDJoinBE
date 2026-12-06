@@ -21,15 +21,15 @@ namespace BDJoinSN.Application.Features.FriendRequests.Commands.AccepFriendsRequ
         {
             try
             {
-                
+
                 if (request == null)
                     throw new BadRequestException("La solicitud no puede estar vacía.");
 
-                
+
                 if (string.IsNullOrEmpty(request.RequestId))
                     throw new BadRequestException("El ID de la solicitud es requerido.");
 
-                
+
                 if (string.IsNullOrEmpty(request.UserId))
                     throw new BadRequestException("El ID del usuario es requerido.");
 
@@ -38,19 +38,19 @@ namespace BDJoinSN.Application.Features.FriendRequests.Commands.AccepFriendsRequ
 
                 var friendRequest = await _unitOfWork.FriendRepository.GetByIdAsnc(requestId);
 
-                
+
                 if (friendRequest == null)
                     throw new NotFoundException(nameof(FriendRequest), requestId);
 
-                
+
                 if (friendRequest.ReceiverId != request.UserId)
                     throw new BadRequestException("No tienes permiso para aceptar esta solicitud.");
 
-                
+
                 if (friendRequest.Status != FriendRequestStatus.Pending)
                     throw new BadRequestException("Esta solicitud ya ha sido procesada.");
 
-                
+
                 var areFriends = await _unitOfWork.FriendRepository.AreFriendsAsync(
                     friendRequest.SenderId,
                     friendRequest.ReceiverId);
@@ -58,11 +58,11 @@ namespace BDJoinSN.Application.Features.FriendRequests.Commands.AccepFriendsRequ
                 if (areFriends)
                     throw new BadRequestException("Ya son amigos.");
 
-                
+
                 friendRequest.Status = FriendRequestStatus.Accepted;
                 friendRequest.UpdatedAt = DateTime.UtcNow;
 
-                
+
                 _unitOfWork.FriendRepository.UpdateFR(friendRequest);
                 await _unitOfWork.Complete();
 
@@ -75,6 +75,6 @@ namespace BDJoinSN.Application.Features.FriendRequests.Commands.AccepFriendsRequ
                 _logger.LogError(ex, "Error al aceptar solicitud de amistad {RequestId}", request.RequestId);
                 throw;
             }
-        }    
+        }
     }
 }
