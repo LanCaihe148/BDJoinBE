@@ -11,8 +11,9 @@ namespace BDJoinSN.Infrastructure.Persistance
 
         public DbSet<UserProfile> UserProfiles { get; set; }
         public DbSet<FriendRequest> FriendRequests { get; set; }
-
         public DbSet<Post> Posts { get; set; }
+        
+        public DbSet<Comment> Comments{get; set;}
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
@@ -22,6 +23,14 @@ namespace BDJoinSN.Infrastructure.Persistance
                 entity.HasKey(up => up.Id);
                 entity.Property(up => up.Id).HasMaxLength(450);
 
+            });
+
+            builder.Entity<Comment>(entity =>
+            {
+                entity.HasKey(fr => fr.Id);
+
+                entity.HasOne(fr => fr.UserId)
+                .
             });
 
             builder.Entity<FriendRequest>(entity =>
@@ -62,6 +71,8 @@ namespace BDJoinSN.Infrastructure.Persistance
                 entity.HasIndex(p => p.UserId);
                 entity.HasIndex(p => p.CreatedDate);
 
+                entity.HasMany<Comment>().WithOne()
+                .HasForeignKey(a => a.Id);
 
                 entity.HasOne<UserProfile>()
                     .WithMany()
