@@ -29,8 +29,10 @@ namespace BDJoinSN.Infrastructure.Persistance
             {
                 entity.HasKey(fr => fr.Id);
 
-                entity.HasOne(fr => fr.UserId)
-                .
+                entity.HasOne<UserProfile>()
+                .WithMany()
+                .HasForeignKey(c => c.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
             });
 
             builder.Entity<FriendRequest>(entity =>
@@ -72,7 +74,8 @@ namespace BDJoinSN.Infrastructure.Persistance
                 entity.HasIndex(p => p.CreatedDate);
 
                 entity.HasMany<Comment>().WithOne()
-                .HasForeignKey(a => a.Id);
+                .HasForeignKey(a => a.PostId)
+                .OnDelete(DeleteBehavior.Cascade);
 
                 entity.HasOne<UserProfile>()
                     .WithMany()
